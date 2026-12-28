@@ -1,0 +1,175 @@
+{
+  "version": "2026-10-23",
+  "fuente": "03___Hoja_de_pedido_PROMO_2002.xlsx, hoja CATALOGOS (matriz maestra de Sublitex). Los supuestos y lo que quedó fuera están en docs/ia/PENDIENTES_CATALOGO_Y_PRECIOS.md",
+  "gruposTallas": {
+    "INFANTIL": [
+      { "codigo": "6", "etiqueta": "6" },
+      { "codigo": "8", "etiqueta": "8" },
+      { "codigo": "10", "etiqueta": "10" },
+      { "codigo": "12", "etiqueta": "12" },
+      { "codigo": "14", "etiqueta": "14" },
+      { "codigo": "16", "etiqueta": "16" }
+    ],
+    "ADULTO": [
+      { "codigo": "S", "etiqueta": "S" },
+      { "codigo": "M", "etiqueta": "M" },
+      { "codigo": "L", "etiqueta": "L" },
+      { "codigo": "XL", "etiqueta": "XL" },
+      { "codigo": "XXL", "etiqueta": "XXL" },
+      { "codigo": "XXXL", "etiqueta": "XXXL" }
+    ]
+  },
+  "productos": [
+    { "codigo": "CAMISETA", "nombre": "Camiseta sola", "cantidadCamisetas": 1, "cantidadShorts": 0, "cantidadParesMedias": 0, "cantidadFaldas": 0, "tallas": ["INFANTIL", "ADULTO"] },
+    { "codigo": "CAMISETA_SHORT", "nombre": "Camiseta + short", "cantidadCamisetas": 1, "cantidadShorts": 1, "cantidadParesMedias": 0, "cantidadFaldas": 0, "tallas": ["INFANTIL", "ADULTO"] },
+    { "codigo": "KIT_COMPLETO", "nombre": "Kit completo", "cantidadCamisetas": 1, "cantidadShorts": 1, "cantidadParesMedias": 1, "cantidadFaldas": 0, "tallas": ["INFANTIL", "ADULTO"] },
+    { "codigo": "SHORT", "nombre": "Short solo", "cantidadCamisetas": 0, "cantidadShorts": 1, "cantidadParesMedias": 0, "cantidadFaldas": 0, "tallas": ["INFANTIL", "ADULTO"] },
+    { "codigo": "MEDIAS", "nombre": "Medias", "cantidadCamisetas": 0, "cantidadShorts": 0, "cantidadParesMedias": 1, "cantidadFaldas": 0, "tallas": ["INFANTIL", "ADULTO"] },
+    { "codigo": "FALDA", "nombre": "Falda deportiva", "cantidadCamisetas": 0, "cantidadShorts": 0, "cantidadParesMedias": 0, "cantidadFaldas": 1, "tallas": ["INFANTIL"] },
+    { "codigo": "MANGA_SOL", "nombre": "Manga para el sol (par)", "cantidadCamisetas": 0, "cantidadShorts": 0, "cantidadParesMedias": 0, "cantidadFaldas": 0, "tallas": ["ADULTO"] }
+  ],
+  "atributos": [
+    {
+      "codigo": "TELA",
+      "nombre": "Tela",
+      "obligatorio": true,
+      "criticoProduccion": true,
+      "valores": [
+        { "codigo": "DRY_FIT", "etiqueta": "Dry Fit" },
+        { "codigo": "WIN_FRESH", "etiqueta": "Win Fresh" },
+        { "codigo": "MARATHON", "etiqueta": "Marathon" },
+        { "codigo": "PUMA", "etiqueta": "Puma" },
+        { "codigo": "PALMEIRA", "etiqueta": "Palmeira" },
+        { "codigo": "HEXAGONAL", "etiqueta": "Hexagonal" },
+        { "codigo": "LABRADA", "etiqueta": "Labrada" },
+        { "codigo": "NOVA_SIN_FORRO", "etiqueta": "Nova sin forro" }
+      ]
+    },
+    {
+      "codigo": "TELA_SHORT",
+      "nombre": "Tela del short",
+      "obligatorio": false,
+      "criticoProduccion": false,
+      "valores": [
+        { "codigo": "DRY_FIT", "etiqueta": "Dry Fit" },
+        { "codigo": "WIN_FRESH", "etiqueta": "Win Fresh" },
+        { "codigo": "MARATHON", "etiqueta": "Marathon" },
+        { "codigo": "PUMA", "etiqueta": "Puma" },
+        { "codigo": "PALMEIRA", "etiqueta": "Palmeira" },
+        { "codigo": "HEXAGONAL", "etiqueta": "Hexagonal" },
+        { "codigo": "LABRADA", "etiqueta": "Labrada" },
+        { "codigo": "NOVA_SIN_FORRO", "etiqueta": "Nova sin forro" }
+      ]
+    },
+    {
+      "codigo": "CUELLO",
+      "nombre": "Cuello",
+      "obligatorio": false,
+      "criticoProduccion": false,
+      "valores": [
+        { "codigo": "REDONDO", "etiqueta": "Redondo" },
+        { "codigo": "REDONDO_CRUZADO", "etiqueta": "Redondo cruzado" },
+        { "codigo": "V", "etiqueta": "V" },
+        { "codigo": "V_CRUZADO", "etiqueta": "V cruzado" },
+        { "codigo": "CAMISERO", "etiqueta": "Camisero" }
+      ]
+    },
+    {
+      "codigo": "ACABADO",
+      "nombre": "Acabado",
+      "obligatorio": false,
+      "criticoProduccion": false,
+      "valores": [
+        { "codigo": "SUBLIMADO", "etiqueta": "Sublimado" },
+        { "codigo": "NINGUNO", "etiqueta": "Ninguno" },
+        { "codigo": "TERMOSELLADO", "etiqueta": "Termosellado" },
+        { "codigo": "BORDADO", "etiqueta": "Bordado" },
+        { "codigo": "DTF", "etiqueta": "DTF" },
+        { "codigo": "VINIL", "etiqueta": "Vinil" },
+        { "codigo": "PARCHE", "etiqueta": "Parche" }
+      ]
+    },
+    {
+      "codigo": "MANGA",
+      "nombre": "Manga",
+      "obligatorio": false,
+      "criticoProduccion": false,
+      "valores": [
+        { "codigo": "CORTA", "etiqueta": "Corta" },
+        { "codigo": "LARGA", "etiqueta": "Larga" }
+      ]
+    },
+    {
+      "codigo": "CORTE",
+      "nombre": "Corte",
+      "obligatorio": false,
+      "criticoProduccion": false,
+      "valores": [
+        { "codigo": "RECTO", "etiqueta": "Recto" },
+        { "codigo": "ENTALLADO", "etiqueta": "Entallado" },
+        { "codigo": "PRINCESA", "etiqueta": "Princesa" }
+      ]
+    },
+    {
+      "codigo": "RIB_CUELLO",
+      "nombre": "Rib en cuello",
+      "obligatorio": false,
+      "criticoProduccion": false,
+      "valores": [
+        { "codigo": "SI", "etiqueta": "Sí" },
+        { "codigo": "NO", "etiqueta": "No" }
+      ]
+    },
+    {
+      "codigo": "RIB_MANGAS",
+      "nombre": "Rib en mangas",
+      "obligatorio": false,
+      "criticoProduccion": false,
+      "valores": [
+        { "codigo": "SI", "etiqueta": "Sí" },
+        { "codigo": "NO", "etiqueta": "No" }
+      ]
+    }
+  ],
+  "ubicaciones": [
+    { "codigo": "PECHO_DELANTERO", "nombre": "Pecho / delantero", "productos": ["CAMISETA", "CAMISETA_SHORT", "KIT_COMPLETO"] },
+    { "codigo": "ESPALDA", "nombre": "Espalda", "productos": ["CAMISETA", "CAMISETA_SHORT", "KIT_COMPLETO"] },
+    { "codigo": "CUELLO_DELANTERO", "nombre": "Cuello delantero", "productos": ["CAMISETA", "CAMISETA_SHORT", "KIT_COMPLETO"] },
+    { "codigo": "CUELLO_POSTERIOR", "nombre": "Cuello posterior", "productos": ["CAMISETA", "CAMISETA_SHORT", "KIT_COMPLETO"] },
+    { "codigo": "MANGA_IZQUIERDA", "nombre": "Manga izquierda", "productos": ["CAMISETA", "CAMISETA_SHORT", "KIT_COMPLETO"] },
+    { "codigo": "MANGA_DERECHA", "nombre": "Manga derecha", "productos": ["CAMISETA", "CAMISETA_SHORT", "KIT_COMPLETO"] },
+    { "codigo": "SHORT_DELANTERO", "nombre": "Short delantero", "productos": ["CAMISETA_SHORT", "KIT_COMPLETO", "SHORT"] },
+    { "codigo": "SHORT_POSTERIOR", "nombre": "Short posterior", "productos": ["CAMISETA_SHORT", "KIT_COMPLETO", "SHORT"] }
+  ],
+  "tarifas": [
+    { "tipo": "PRODUCTO", "concepto": "CAMISETA", "valor": 30, "base": "PRENDA", "nota": "Camiseta jugador (PRECIOS.md, 2026-11-05)" },
+    { "tipo": "PRODUCTO", "concepto": "CAMISETA_SHORT", "valor": 45, "base": "PRENDA", "nota": "Camiseta + short; no incluye medias (S/45 según el Excel de ventas, D-33)" },
+    { "tipo": "PRODUCTO", "concepto": "KIT_COMPLETO", "valor": 50, "base": "PRENDA", "nota": "Conjunto completo jugador: camiseta + short + medias (PRECIOS.md, 2026-11-05)" },
+    { "tipo": "PRODUCTO", "concepto": "SHORT", "valor": 15, "base": "PRENDA", "nota": "Short solo" },
+    { "tipo": "PRODUCTO", "concepto": "MEDIAS", "valor": 5, "base": "PRENDA", "nota": "Medias" },
+    { "tipo": "PRODUCTO", "concepto": "FALDA", "valor": 30, "base": "PRENDA", "nota": "Falda deportiva (PRECIOS.md, 2026-11-05)" },
+    { "tipo": "PRODUCTO", "concepto": "MANGA_SOL", "valor": 10, "base": "PRENDA", "nota": "Manga para el sol, S/10 el par (D-41)" },
+    { "tipo": "TALLA", "concepto": "XL", "valor": 3, "base": "PRENDA", "nota": "Recargo por talla" },
+    { "tipo": "TALLA", "concepto": "XXL", "valor": 6, "base": "PRENDA", "nota": "Recargo por talla" },
+    { "tipo": "TALLA", "concepto": "XXXL", "valor": 10, "base": "PRENDA", "nota": "Recargo por talla; S/10 para todos los productos (D-41)" },
+    { "tipo": "TELA", "concepto": "MARATHON", "valor": 5, "base": "CAMISETA", "nota": "+S/5 por camiseta" },
+    { "tipo": "TELA", "concepto": "PUMA", "valor": 5, "base": "CAMISETA", "nota": "+S/5 por camiseta" },
+    { "tipo": "TELA", "concepto": "PALMEIRA", "valor": 5, "base": "CAMISETA", "nota": "+S/5 por camiseta" },
+    { "tipo": "TELA", "concepto": "HEXAGONAL", "valor": 5, "base": "PRENDA", "nota": "+S/5 por conjunto" },
+    { "tipo": "TELA", "concepto": "LABRADA", "valor": 10, "base": "PRENDA", "nota": "+S/10 por prenda" },
+    { "tipo": "TELA", "concepto": "NOVA_SIN_FORRO", "valor": 5, "base": "PRENDA", "nota": "Tela Nova +S/5 (PRECIOS.md, 2026-11-05)" },
+    { "tipo": "CUELLO", "concepto": "CAMISERO", "valor": 10, "base": "CAMISETA", "nota": "+S/10 por camiseta" },
+    { "tipo": "ACABADO", "concepto": "TERMOSELLADO", "valor": 7, "base": "PRENDA", "nota": "Insignia termosellada (PRECIOS.md); no se calcula solo todavía" },
+    { "tipo": "ACABADO", "concepto": "BORDADO", "valor": 5, "base": "PRENDA", "nota": "Recargo de acabado; no se calcula solo todavía" },
+    { "tipo": "ACABADO", "concepto": "DTF", "valor": 10, "base": "PRENDA", "nota": "DTF / vinil (PRECIOS.md); no se calcula solo todavía" },
+    { "tipo": "ACABADO", "concepto": "VINIL", "valor": 10, "base": "PRENDA", "nota": "DTF / vinil (PRECIOS.md); no se calcula solo todavía" },
+    { "tipo": "ACABADO", "concepto": "PARCHE", "valor": 5, "base": "PRENDA", "nota": "Recargo de acabado; no se calcula solo todavía" },
+    { "tipo": "ADICIONAL", "concepto": "BANDEROLA", "valor": 20, "base": "PRENDA", "nota": "S/20 por metro lineal, S/0.20 por cm sin redondear (D-43); se agrega a mano como ítem, la cantidad son los metros" },
+    { "tipo": "ADICIONAL", "concepto": "CINTA_CAPITAN", "valor": 45, "base": "PRENDA", "nota": "Cinta de capitán sin regalo, S/45 (D-43)" },
+    { "tipo": "ADICIONAL", "concepto": "ARQUERO_CAMISETA", "valor": 5, "base": "PRENDA", "nota": "Recargo por camiseta de arquero manga larga (PRECIOS.md): S/35 frente a S/30 del jugador" },
+    { "tipo": "ADICIONAL", "concepto": "ARQUERO_CAMISETA_SHORT", "valor": 15, "base": "PRENDA", "nota": "Recargo por conjunto de arquero (D-33): S/60 frente a S/45 del jugador" },
+    { "tipo": "ADICIONAL", "concepto": "ARQUERO_KIT_COMPLETO", "valor": 10, "base": "PRENDA", "nota": "Conjunto arquero con medias (PRECIOS.md): S/60 frente a S/50 del jugador" },
+    { "tipo": "ADICIONAL", "concepto": "OBSEQUIO", "valor": 0, "base": "PRENDA", "nota": "Prenda de obsequio: precio 0 por defecto (D-33); editable en el borrador" },
+    { "tipo": "ADICIONAL", "concepto": "MUESTRA", "valor": 0, "base": "PRENDA", "nota": "Prenda de muestra: precio 0 por defecto (D-33); editable en el borrador" }
+  ]
+}

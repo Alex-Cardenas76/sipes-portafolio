@@ -1,0 +1,32 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+*.log
+*.tsbuildinfo
+next-env.d.ts
+AGENTS.md
+
+img_UI/
+mejorasUI/
+
+
+tmp/
+CONFIRMACIÓN PEDIDO - BOCHINIWIN.pdf
+CONFIRMACIÓN PEDIDO - SAN JOSÉ 5 (1).pdf
+N°6.pdf
+z_alex/
+
+# Variantes de env
+.env*.local
+
+# Vercel CLI
+.vercel/
+
+# Tests
+coverage/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

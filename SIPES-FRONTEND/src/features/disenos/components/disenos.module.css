@@ -1,0 +1,23 @@
+.primaryButton, .secondaryButton { display: inline-flex; min-height: 2.6rem; align-items: center; justify-content: center; border-radius: .65rem; padding: .6rem 1rem; font-weight: 600; transition: background-color .15s, border-color .15s, transform .15s; }
+.primaryButton { border: 1px solid #0f172a; background: #0f172a; color: white; }
+.primaryButton:hover { background: #1e293b; }
+.secondaryButton { border: 1px solid #cbd5e1; background: white; color: #1e293b; }
+.secondaryButton:hover { border-color: #64748b; background: #f8fafc; }
+.sectionTitle { margin: 0; color: #0f172a; font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; }
+.formGrid { display: grid; gap: 1rem; }
+.field { display: grid; gap: .4rem; color: #334155; font-size: .9rem; font-weight: 600; }
+.input, .select { width: 100%; min-height: 2.65rem; border: 1px solid #cbd5e1; border-radius: .6rem; background: #fff; padding: .6rem .75rem; color: #0f172a; font: inherit; font-weight: 400; }
+.input:focus, .select:focus { border-color: #0f766e; outline: 3px solid rgb(13 148 136 / 15%); }
+.checkGrid { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.checkOption { display: flex; min-height: 2.75rem; align-items: center; gap: .65rem; border: 1px solid #e2e8f0; border-radius: .65rem; padding: .65rem .75rem; color: #334155; font-weight: 500; }
+.checkOption:has(input:checked) { border-color: #5eead4; background: #f0fdfa; }
+.checkOption input { accent-color: #0f766e; }
+.error { border-radius: .75rem; padding: .85rem 1rem; line-height: 1.5; }
+.error { border: 1px solid #fecaca; background: #fef2f2; color: #b42318; }
+.splitGrid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.dialogForm { display: grid; gap: 1rem; }
+.dialogActions { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .6rem; border-top: 1px solid #e2e8f0; padding: 1rem 0; background: #fff; }
+.dialogFila { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; }
+.dialogForm fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.dialogForm legend { margin-bottom: .6rem; padding: 0; }
+@media (max-width: 560px) { .dialogFila { grid-template-columns: 1fr; } }

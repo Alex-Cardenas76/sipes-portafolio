@@ -1,0 +1,20 @@
+{
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "deleteOutDir": false,
+    "plugins": [
+      {
+        "name": "@nestjs/swagger",
+        "options": {
+          "classValidatorShim": true,
+          "introspectComments": false,
+          "dtoFileNameSuffix": [
+            ".dto.ts",
+            ".respuesta.ts"
+          ]
+        }
+      }
+    ]
+  }
+}

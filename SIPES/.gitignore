@@ -1,0 +1,101 @@
+# Dependencias
+node_modules/
+sublitex-web/node_modules/
+/.pnp
+.pnp.*
+
+# Variables de entorno y secretos
+.env
+.env.*
+*.pem
+
+# Compilación y builds
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs y depuración
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Asistentes de IA y configuración de agentes
+.agents/
+.gemini/
+.claude/
+.cursor/
+.devin/
+CLAUDE.md
+AGENTS.md
+!/AGENTS.md
+GEMINI.md
+
+# Documentos de coordinación fuera del repo (no se publican)
+message*.txt
+0*___*.md
+*.svg
+*.xlsx
+
+# IDEs y editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Carpetas de bk2
+mio/
+docs_bk2/
+falta.md
+/plan_ui.md
+new_flujo/
+basura/
+
+# Storage local efímero
+/Backend/storage/
+
+# Respaldos locales de base de datos (pueden contener datos sensibles)
+/.local-backups/
+
+
+# propios bk2
+new_flujo/
+basura/
+
+# Limpieza puntual de la base de pruebas (no es una herramienta del proyecto)
+Backend/prisma/datos/desactivar-datos-prueba.sql
+
+# Guías de un asistente de IA (Posit); no son parte del proyecto
+.posit/
+
+# Informes de cobertura generados por Jest
+coverage/
+
+# Datos y respaldos
+*.xls
+*.xlsm
+*.csv
+*.dump
+*.bak
+*.sql.gz
+
+
+# SQL de usuarios iniciales (contiene hashes de contraseña)
+usuarios-iniciales*.sql
+
+# Ejemplos del contrato (1 MB, se regeneran con la integración; el contrato que se versiona es openapi.json)
+docs/ia/contrato-api-completo/ejemplos.json
+
+# Copias y notas locales que no son parte del proyecto
+*.local.md
+*.local.sql
+ESTADO_PROYECTO.local-*

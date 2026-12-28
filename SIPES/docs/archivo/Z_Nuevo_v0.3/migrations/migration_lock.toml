@@ -1,0 +1,2 @@
+# Historial independiente para instalar Z_Nuevo en una base PostgreSQL vacía.
+provider = "postgresql"

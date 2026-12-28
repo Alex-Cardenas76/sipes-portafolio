@@ -1,0 +1,42 @@
+.selector { display: grid; gap: 6px; min-width: 0; }
+.columnaArchivo { display: grid; gap: 6px; min-width: 0; }
+.filaArchivo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 8px; min-width: 0; }
+.filaArchivo .vista { flex: 1 1 140px; min-width: 0; min-height: 40px; padding: 3px 5px; gap: 6px; }
+.filaArchivo .miniatura, .filaArchivo .icono { width: 30px; height: 30px; }
+.filaArchivo .datos { gap: 0; }
+.filaArchivo .nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etiqueta { color: var(--navy, #172b4d); font-size: .82rem; font-weight: 600; }
+.selector .archivo { width: 100%; min-width: 0; font-size: .78rem; color: #475569; }
+.archivo::file-selector-button { margin-right: 8px; padding: 5px 9px; border: 0; border-radius: 5px; background: #eaf4fc; color: #245b94; font: inherit; font-weight: 600; cursor: pointer; }
+.controlArchivo { position: relative; width: fit-content; max-width: 100%; }
+.archivoOculto { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; opacity: 0; }
+.elegirArchivo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid var(--green-dark, #0369a1);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--green-dark, #0369a1);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.elegirArchivo:hover:not(:disabled) { background: var(--green-dark, #0369a1); color: #fff; }
+.elegirArchivo:focus-visible,
+.archivoOculto:focus + .elegirArchivo { outline: 2px solid var(--green-dark, #0369a1); outline-offset: 3px; }
+.elegirArchivo:disabled { opacity: .55; cursor: not-allowed; }
+.ayuda { color: #475569; font-size: .76rem; }
+.error { color: #b91c1c; font-size: .76rem; }
+.vista { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #dbe4ee; border-radius: 8px; background: #f8fafc; }
+.miniatura, .icono { flex: none; width: 40px; height: 40px; border-radius: 5px; background: #e2e8f0; }
+.miniatura { object-fit: contain; }
+.icono { display: grid; place-items: center; color: #475569; }
+.datos { display: grid; min-width: 0; flex: 1; gap: 2px; }
+.nombre { font-size: .78rem; color: #172b4d; overflow-wrap: anywhere; }
+.quitar { flex: none; padding: 4px; border: 0; border-radius: 4px; background: transparent; color: #991b1b; font-size: .76rem; font-weight: 600; cursor: pointer; }
+.quitar:hover:not(:disabled) { background: #fee2e2; }

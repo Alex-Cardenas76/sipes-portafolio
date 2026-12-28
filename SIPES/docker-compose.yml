@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./Backend
+    container_name: sipes-backend
+    restart: unless-stopped
+    env_file: ./Backend/.env
+    ports:
+      - "127.0.0.1:3001:3001"
+    networks:
+      - sipes-net
+      - botnet
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=botnet"
+      - "traefik.http.routers.sipes-api.rule=Host(`sipes.sublitex.pe`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.sipes-api.entrypoints=websecure"
+      - "traefik.http.routers.sipes-api.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.sipes-api.priority=100"
+      - "traefik.http.routers.sipes-api.service=sipes-api"
+      - "traefik.http.services.sipes-api.loadbalancer.server.port=3001"
+
+networks:
+  sipes-net:
+    driver: bridge
+  botnet:
+    external: true

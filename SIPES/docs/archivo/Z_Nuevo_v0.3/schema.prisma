@@ -1,0 +1,1030 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Propuesta v0.3. Este archivo no es una migración y no modifica la BD actual.
+
+enum EstadoPedido {
+  BORRADOR
+  EN_CONFIGURACION
+  EN_RECOLECCION
+  EN_REVISION
+  EN_DISENO
+  COLA_PRODUCCION
+  EN_PRODUCCION
+  LISTO_PARA_ENTREGA
+  ENTREGADO
+  CANCELADO
+}
+
+enum TipoBloque {
+  DISENO
+  LISTA
+  COMERCIAL
+}
+
+enum EstadoBloque {
+  ABIERTO
+  EN_REVISION
+  CERRADO
+}
+
+enum PoliticaNumeracion {
+  LIBRE
+  UNICA
+}
+
+enum EstadoDisenoVersion {
+  BORRADOR
+  PROPUESTO
+  APROBADO
+  RECHAZADO
+}
+
+enum TipoJugador {
+  JUGADOR
+  ARQUERO
+}
+
+enum RolUsuario {
+  ADMINISTRADOR
+  RECEPCIONISTA
+  DISENO
+  OPERARIO_PRODUCCION
+  DESPACHO
+}
+
+enum Genero {
+  HOMBRE
+  MUJER
+  NINO
+  NINA
+  SIN_ESPECIFICAR
+}
+
+enum TipoPrenda {
+  VENTA
+  OBSEQUIO
+  MUESTRA
+}
+
+enum TipoTarifa {
+  PRODUCTO
+  TALLA
+  TELA
+  CUELLO
+  ACABADO
+  ADICIONAL
+}
+
+enum BaseTarifa {
+  PRENDA
+  CAMISETA
+}
+
+enum TipoCliente {
+  COLEGIO
+  PROMOCION
+  CLUB
+  EMPRESA
+  PARTICULAR
+}
+
+enum OrigenCambio {
+  USUARIO
+  CLIENTE_ENLACE
+  SISTEMA
+}
+
+enum MedioPago {
+  EFECTIVO
+  TRANSFERENCIA
+  YAPE
+  PLIN
+  TARJETA
+  OTRO
+}
+
+enum EstadoProforma {
+  BORRADOR
+  GENERADA
+  ENVIADA
+  FIRMADA
+  RECHAZADA
+  REEMPLAZADA
+  ANULADA
+}
+
+enum TipoItemProforma {
+  PRODUCTO
+  RECARGO
+  ADICIONAL
+  ENVIO
+  OTRO
+}
+
+enum ModalidadEntrega {
+  RECOJO_EN_LOCAL
+  ENVIO_LOCAL
+  ENVIO_PROVINCIA
+}
+
+enum EstadoPreparacionProduccion {
+  BORRADOR
+  PARA_REVISION
+  OBSERVADA
+  APROBADA
+  INVALIDADA
+}
+
+enum CanalCierre {
+  RECEPCIONISTA
+  CLIENTE_ENLACE
+  SISTEMA
+}
+
+enum CanalAprobacion {
+  WHATSAPP
+}
+
+enum TipoDocumentoFuente {
+  PDF
+  EXCEL
+  IMAGEN
+  OTRO
+}
+
+enum RolColorDiseno {
+  BASE
+  DETALLE
+  CUELLO
+  MANGA
+  SHORT
+  OTRO
+}
+
+enum TipoNotificacion {
+  PREPARACION_PARA_REVISION
+  PREPARACION_OBSERVADA
+  BLOQUE_REABIERTO
+  ENLACE_EXPIRADO
+  PEDIDO_CANCELADO
+}
+
+model Usuario {
+  id            String     @id @default(cuid())
+  nombre        String
+  email         String     @unique
+  passwordHash  String
+  rol           RolUsuario
+  activo        Boolean    @default(true)
+  creadoEn      DateTime   @default(now())
+  actualizadoEn DateTime   @updatedAt
+
+  pedidosCreados            Pedido[]                @relation("PedidoCreadoPor")
+  pedidosResponsableInterno Pedido[]                @relation("PedidoResponsableInterno")
+  pedidosComoDisenador      Pedido[]                @relation("PedidoDisenador")
+  pedidosComoCoDisenador    Pedido[]                @relation("PedidoCoDisenador")
+  pedidosCancelados         Pedido[]                @relation("PedidoCanceladoPor")
+  pedidosEntregados         Pedido[]                @relation("PedidoEntregadoPor")
+  bloquesCerrados           BloquePedido[]          @relation("BloqueCerradoPorUsuario")
+  bloquesReabiertos         BloquePedido[]          @relation("BloqueReabiertoPor")
+  versionesBloqueCreadas    VersionBloque[]         @relation("VersionBloqueUsuario")
+  enlacesClienteCreados     EnlaceClientePedido[]   @relation("EnlaceCreadoPor")
+  documentosFuenteGuardados DocumentoFuentePedido[] @relation("DocumentoFuenteGuardadoPor")
+  disenosCreados            Diseno[]                @relation("DisenoCreadoPor")
+  versionesDisenoCreadas    DisenoVersion[]         @relation("DisenoVersionCreadaPor")
+  versionesDisenoPropuestas DisenoVersion[]         @relation("DisenoVersionPropuestaPor")
+  versionesDisenoAprobadas  DisenoVersion[]         @relation("DisenoVersionAprobadaPor")
+  versionesDisenoRechazadas DisenoVersion[]         @relation("DisenoVersionRechazadaPor")
+  excepcionesCreadas        ExcepcionPrenda[]       @relation("ExcepcionCreadaPorUsuario")
+  personalizacionesCreadas  Personalizacion[]       @relation("PersonalizacionCreadaPorUsuario")
+  cambiosRegistrados        RegistroCambio[]        @relation("CambioAutorUsuario")
+  proformasCreadas          Proforma[]              @relation("ProformaCreadaPor")
+  proformasEmitidas         Proforma[]              @relation("ProformaEmitidaPor")
+  proformasConfirmadas      Proforma[]              @relation("ProformaConfirmadaPor")
+  pagosRegistrados          Pago[]                  @relation("PagoRegistradoPor")
+  preparacionesCreadas      PreparacionProduccion[] @relation("PreparacionCreadaPor")
+  preparacionesEnviadas     PreparacionProduccion[] @relation("PreparacionEnviadaPor")
+  preparacionesRevisadas    PreparacionProduccion[] @relation("PreparacionRevisadaPor")
+  produccionesIniciadas     ControlProduccion[]     @relation("ProduccionIniciadaPor")
+  produccionesFinalizadas   ControlProduccion[]     @relation("ProduccionFinalizadaPor")
+  notificaciones            Notificacion[]
+  nestingsCreados           Nesting[]               @relation("NestingCreadoPor")
+  acusesVersionBloque       AcuseVersionBloque[]
+  solicitudesCambioCreadas  SolicitudCambio[]       @relation("SolicitudCambioSolicitadaPor")
+  solicitudesCambioAtendidas SolicitudCambio[]      @relation("SolicitudCambioAtendidaPor")
+  representacionesVerificadas ClienteContacto[]    @relation("ContactoRepresentacionVerificadaPor")
+
+  @@index([rol, activo])
+}
+
+enum TipoDocumento {
+  DNI
+  RUC
+}
+
+// Modelo objetivo del MVP; el backend actual no se modifica desde esta carpeta.
+model Cliente {
+  id   String      @id @default(cuid())
+  tipo TipoCliente
+
+  tipoDocumento   TipoDocumento
+  numeroDocumento String @unique
+
+  nombreFacturacion String
+  nombreComercial   String?
+
+  direccion     String?
+  distrito      String?
+  provincia     String?
+  departamento  String?
+  observaciones String?
+
+  activo        Boolean  @default(true)
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  pedidos   Pedido[]
+  contactos ClienteContacto[]
+
+  @@index([tipo])
+  @@index([nombreFacturacion])
+}
+
+/// Persona con la que SIPES se comunica para un Cliente. El índice parcial
+/// impide más de un principal y un trigger diferido exige que exista uno.
+model ClienteContacto {
+  id        String  @id @default(cuid())
+  clienteId String
+  cliente   Cliente @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+
+  nombreCompleto    String
+  cargo             String?
+  email             String?
+  telefono          String?
+  tipoDocumento     TipoDocumento?
+  numeroDocumento   String?
+  esPrincipal       Boolean @default(false)
+  esRepresentanteLegal Boolean @default(false)
+  representacionVerificadaEn DateTime?
+  representacionVerificadaPorId String?
+  representacionVerificadaPor Usuario? @relation("ContactoRepresentacionVerificadaPor", fields: [representacionVerificadaPorId], references: [id], onDelete: Restrict)
+  recibeComprobante Boolean @default(false)
+  pedidosContacto   Pedido[] @relation("ContactoPedido")
+
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  @@index([clienteId])
+  @@unique([id, clienteId])
+}
+
+model Pedido {
+  id                   String       @id @default(cuid())
+  codigo               String       @unique
+  clienteId            String
+  cliente              Cliente      @relation(fields: [clienteId], references: [id])
+  contactoClienteId    String?
+  contactoCliente      ClienteContacto? @relation("ContactoPedido", fields: [contactoClienteId, clienteId], references: [id, clienteId], onDelete: Restrict)
+  responsableInternoId String
+  responsableInterno   Usuario      @relation("PedidoResponsableInterno", fields: [responsableInternoId], references: [id])
+  estado               EstadoPedido @default(BORRADOR)
+  fechaPedido          DateTime     @default(now())
+  fechaCompromiso      DateTime?
+  observaciones        String?
+  codigoLegado         String?      @unique
+  nombreProyecto       String?
+  deporte              String?
+  vendedorExterno      String?
+  disenadorId          String?
+  disenador            Usuario?     @relation("PedidoDisenador", fields: [disenadorId], references: [id], onDelete: Restrict)
+  coDisenadorId        String?
+  coDisenador          Usuario?     @relation("PedidoCoDisenador", fields: [coDisenadorId], references: [id], onDelete: Restrict)
+  numeroGuia           String?
+  claveEntregadaEn     DateTime?
+  creadoPorId          String
+  creadoPor            Usuario      @relation("PedidoCreadoPor", fields: [creadoPorId], references: [id])
+  creadoEn             DateTime     @default(now())
+  actualizadoEn        DateTime     @updatedAt
+
+  canceladoPorId    String?
+  canceladoPor      Usuario?  @relation("PedidoCanceladoPor", fields: [canceladoPorId], references: [id])
+  canceladoEn       DateTime?
+  motivoCancelacion String?
+
+  entregadoPorId String?
+  entregadoPor   Usuario?  @relation("PedidoEntregadoPor", fields: [entregadoPorId], references: [id])
+  entregadoEn    DateTime?
+
+  grupos            Grupo[]
+  bloques           BloquePedido[]
+  disenos           Diseno[]
+  cambios           RegistroCambio[]
+  colores           ColorPedido[]
+  proformas         Proforma[]
+  datosEntrega      DatosEntrega?
+  pagos             Pago[]
+  enlacesCliente    EnlaceClientePedido[]
+  documentosFuente  DocumentoFuentePedido[]
+  preparaciones     PreparacionProduccion[]
+  controlProduccion ControlProduccion?
+  notificaciones    Notificacion[]
+  nestingPartes     NestingParte[]
+  solicitudesCambio SolicitudCambio[]
+
+  @@index([estado])
+  @@index([clienteId])
+  @@index([contactoClienteId, clienteId])
+  @@index([responsableInternoId])
+  @@index([disenadorId])
+  @@index([deporte])
+}
+
+model BloquePedido {
+  id                  String               @id @default(cuid())
+  pedidoId            String
+  pedido              Pedido               @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  tipo                TipoBloque
+  estado              EstadoBloque         @default(ABIERTO)
+  canalCierre         CanalCierre?
+  cerradoPorUsuarioId String?
+  cerradoPorUsuario   Usuario?             @relation("BloqueCerradoPorUsuario", fields: [cerradoPorUsuarioId], references: [id])
+  cerradoPorEnlaceId  String?
+  cerradoPorEnlace    EnlaceClientePedido? @relation("BloqueCerradoPorEnlace", fields: [cerradoPorEnlaceId], references: [id])
+  cerradoEn           DateTime?
+  reabiertoPorId      String?
+  reabiertoPor        Usuario?             @relation("BloqueReabiertoPor", fields: [reabiertoPorId], references: [id])
+  reabiertoEn         DateTime?
+  motivoReapertura    String?
+  versiones           VersionBloque[]
+
+  @@unique([pedidoId, tipo])
+  @@index([estado])
+}
+
+model VersionBloque {
+  id                  String                  @id @default(cuid())
+  bloqueId            String
+  bloque              BloquePedido            @relation(fields: [bloqueId], references: [id], onDelete: Restrict)
+  numero              Int
+  contenido           Json
+  hashContenido       String?
+  canalCierre         CanalCierre
+  cerradoPorUsuarioId String?
+  cerradoPorUsuario   Usuario?                @relation("VersionBloqueUsuario", fields: [cerradoPorUsuarioId], references: [id])
+  cerradoPorEnlaceId  String?
+  cerradoPorEnlace    EnlaceClientePedido?    @relation("VersionBloqueEnlace", fields: [cerradoPorEnlaceId], references: [id])
+  cerradoEn           DateTime                @default(now())
+  motivoCierre        String?
+  proformasDiseno     Proforma[]              @relation("ProformaVersionDiseno")
+  proformasLista      Proforma[]              @relation("ProformaVersionLista")
+  preparacionesDiseno PreparacionProduccion[] @relation("PreparacionVersionDiseno")
+  preparacionesLista  PreparacionProduccion[] @relation("PreparacionVersionLista")
+  acuses              AcuseVersionBloque[]
+
+  @@unique([bloqueId, numero])
+  @@index([cerradoEn])
+}
+
+enum AreaAcuse {
+  DISENO
+  PRODUCCION
+}
+
+/// Añadido 2026-10-19 para cerrar el hueco detectado en la propuesta:
+/// propuesta_schema_alineado.md prometía "AcuseVersionBloque" pero nunca se
+/// definió en este schema. Reemplaza los dos timestamps fijos que tenía el
+/// modelo actual (VersionBloque.acusadoDisenoEn/acusadoProduccionEn) por
+/// filas: una por área que debe confirmar que vio la versión tras una
+/// reapertura. R-H20 en catalogo_reglas_v0.3.md.
+model AcuseVersionBloque {
+  id              String        @id @default(cuid())
+  versionBloqueId String
+  versionBloque   VersionBloque @relation(fields: [versionBloqueId], references: [id], onDelete: Cascade)
+  area            AreaAcuse
+  usuarioId       String
+  usuario         Usuario       @relation(fields: [usuarioId], references: [id])
+  acusadoEn       DateTime      @default(now())
+
+  @@unique([versionBloqueId, area])
+  @@index([usuarioId])
+}
+
+model TipoProducto {
+  id                     String                  @id @default(cuid())
+  codigo                 String                  @unique
+  nombre                 String
+  orden                  Int                     @default(0)
+  activo                 Boolean                 @default(true)
+  cantidadCamisetas      Int                     @default(0)
+  cantidadShorts         Int                     @default(0)
+  cantidadParesMedias    Int                     @default(0)
+  cantidadFaldas         Int                     @default(0)
+  tallas                 TallaCatalogo[]
+  grupos                 Grupo[]
+  prendas                Prenda[]
+  disenosCompatibles     DisenoTipoProducto[]
+  ubicacionesCompatibles UbicacionTipoProducto[]
+}
+
+model TallaCatalogo {
+  id             String       @id @default(cuid())
+  tipoProductoId String
+  tipoProducto   TipoProducto @relation(fields: [tipoProductoId], references: [id])
+  codigo         String
+  etiqueta       String
+  orden          Int          @default(0)
+  activo         Boolean      @default(true)
+  prendas        Prenda[]     @relation("PrendaTalla")
+  prendasShort   Prenda[]     @relation("PrendaTallaShort")
+
+  @@unique([tipoProductoId, codigo])
+  @@unique([tipoProductoId, id])
+}
+
+model Atributo {
+  id                String                     @id @default(cuid())
+  codigo            String                     @unique
+  nombre            String
+  obligatorio       Boolean                    @default(false)
+  criticoProduccion Boolean                    @default(false)
+  orden             Int                        @default(0)
+  activo            Boolean                    @default(true)
+  valores           ValorAtributo[]
+  configuraciones   ValorConfiguracionDiseno[]
+  excepciones       ExcepcionPrenda[]
+}
+
+model ValorAtributo {
+  id                          String                         @id @default(cuid())
+  atributoId                  String
+  atributo                    Atributo                       @relation(fields: [atributoId], references: [id])
+  codigo                      String
+  etiqueta                    String
+  orden                       Int                            @default(0)
+  activo                      Boolean                        @default(true)
+  configuraciones             ValorConfiguracionDiseno[]
+  excepciones                 ExcepcionPrenda[]
+  detallesPreparacionComoTela PreparacionProduccionDetalle[] @relation("PreparacionDetalleTela")
+  nestingsComoTela            Nesting[]                      @relation("NestingTela")
+
+  @@unique([atributoId, codigo])
+  @@unique([atributoId, id])
+}
+
+model UbicacionPersonalizacion {
+  id                String                  @id @default(cuid())
+  codigo            String                  @unique
+  nombre            String
+  orden             Int                     @default(0)
+  activo            Boolean                 @default(true)
+  personalizaciones Personalizacion[]
+  productos         UbicacionTipoProducto[]
+}
+
+model UbicacionTipoProducto {
+  ubicacionId    String
+  ubicacion      UbicacionPersonalizacion @relation(fields: [ubicacionId], references: [id], onDelete: Cascade)
+  tipoProductoId String
+  tipoProducto   TipoProducto             @relation(fields: [tipoProductoId], references: [id], onDelete: Cascade)
+
+  @@id([ubicacionId, tipoProductoId])
+}
+
+model Grupo {
+  id                              String             @id @default(cuid())
+  pedidoId                        String
+  pedido                          Pedido             @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  nombre                          String
+  tipoProductoId                  String
+  tipoProducto                    TipoProducto       @relation(fields: [tipoProductoId], references: [id])
+  cantidadContratada              Int
+  politicaNumeracion              PoliticaNumeracion @default(LIBRE)
+  observaciones                   String?
+  justificacionDiferenciaCantidad String?
+  participantes                   Participante[]
+  prendas                         Prenda[]           @relation("PrendaGrupoProducto")
+
+  @@unique([pedidoId, nombre])
+  @@unique([id, tipoProductoId])
+  @@index([pedidoId])
+}
+
+model Participante {
+  id            String   @id @default(cuid())
+  grupoId       String
+  grupo         Grupo    @relation(fields: [grupoId], references: [id], onDelete: Cascade)
+  nombrePersona String
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+  prendas       Prenda[]
+
+  @@unique([grupoId, id])
+  @@index([grupoId])
+}
+
+model Prenda {
+  id                 String             @id @default(cuid())
+  participanteId     String
+  grupoId            String
+  participante       Participante       @relation(fields: [grupoId, participanteId], references: [grupoId, id], onDelete: Cascade)
+  tipoProductoId     String
+  grupo              Grupo              @relation("PrendaGrupoProducto", fields: [grupoId, tipoProductoId], references: [id, tipoProductoId])
+  tipoProducto       TipoProducto       @relation(fields: [tipoProductoId], references: [id])
+  tallaId            String?
+  talla              TallaCatalogo?     @relation("PrendaTalla", fields: [tipoProductoId, tallaId], references: [tipoProductoId, id])
+  tallaShortId       String?
+  tallaShort         TallaCatalogo?     @relation("PrendaTallaShort", fields: [tipoProductoId, tallaShortId], references: [tipoProductoId, id])
+  disenoId           String?
+  diseno             Diseno?            @relation(fields: [disenoId], references: [id])
+  nombreEnPrenda     String?
+  numero             String?
+  genero             Genero             @default(SIN_ESPECIFICAR)
+  tipoPrenda         TipoPrenda         @default(VENTA)
+  esArquero          Boolean            @default(false)
+  politicaNumeracion PoliticaNumeracion @default(LIBRE)
+  observaciones      String?
+  creadoEn           DateTime           @default(now())
+  actualizadoEn      DateTime           @updatedAt
+  excepciones        ExcepcionPrenda[]
+  personalizaciones  Personalizacion[]
+  solicitudesCambio  SolicitudCambio[]
+
+  @@index([grupoId])
+  @@index([participanteId])
+  @@index([disenoId])
+}
+
+model Diseno {
+  id                  String                         @id @default(cuid())
+  pedidoId            String
+  pedido              Pedido                         @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  nombre              String
+  tipoJugador         TipoJugador
+  activo              Boolean                        @default(true)
+  versionAprobadaId   String?                        @unique
+  versionAprobada     DisenoVersion?                 @relation("VersionAprobada", fields: [versionAprobadaId], references: [id], onDelete: SetNull)
+  creadoPorId         String
+  creadoPor           Usuario                        @relation("DisenoCreadoPor", fields: [creadoPorId], references: [id])
+  creadoEn            DateTime                       @default(now())
+  actualizadoEn       DateTime                       @updatedAt
+  configuracion       ConfiguracionDiseno?
+  versiones           DisenoVersion[]                @relation("VersionesDiseno")
+  productosPermitidos DisenoTipoProducto[]
+  prendas             Prenda[]
+  detallesPreparacion PreparacionProduccionDetalle[]
+
+  @@unique([pedidoId, nombre])
+  @@index([pedidoId, tipoJugador])
+}
+
+model ConfiguracionDiseno {
+  id            String                     @id @default(cuid())
+  disenoId      String                     @unique
+  diseno        Diseno                     @relation(fields: [disenoId], references: [id], onDelete: Cascade)
+  creadoEn      DateTime                   @default(now())
+  actualizadoEn DateTime                   @updatedAt
+  valores       ValorConfiguracionDiseno[]
+}
+
+model ValorConfiguracionDiseno {
+  id                    String              @id @default(cuid())
+  configuracionDisenoId String
+  configuracionDiseno   ConfiguracionDiseno @relation(fields: [configuracionDisenoId], references: [id], onDelete: Cascade)
+  atributoId            String
+  atributo              Atributo            @relation(fields: [atributoId], references: [id])
+  valorAtributoId       String
+  valor                 ValorAtributo       @relation(fields: [atributoId, valorAtributoId], references: [atributoId, id])
+
+  @@unique([configuracionDisenoId, atributoId])
+}
+
+model DisenoVersion {
+  id              String               @id @default(cuid())
+  disenoId        String
+  diseno          Diseno               @relation("VersionesDiseno", fields: [disenoId], references: [id], onDelete: Cascade)
+  numero          Int
+  estado          EstadoDisenoVersion  @default(BORRADOR)
+  imagenUrl       String
+  creadoPorId     String
+  creadoPor       Usuario              @relation("DisenoVersionCreadaPor", fields: [creadoPorId], references: [id])
+  creadoEn        DateTime             @default(now())
+  propuestoPorId  String?
+  propuestoPor    Usuario?             @relation("DisenoVersionPropuestaPor", fields: [propuestoPorId], references: [id])
+  propuestoEn     DateTime?
+  aprobadoPorId   String?
+  aprobadoPor     Usuario?             @relation("DisenoVersionAprobadaPor", fields: [aprobadoPorId], references: [id])
+  aprobadoEn      DateTime?
+  canalAprobacion CanalAprobacion?
+  rechazadoPorId  String?
+  rechazadoPor    Usuario?             @relation("DisenoVersionRechazadaPor", fields: [rechazadoPorId], references: [id])
+  rechazadoEn     DateTime?
+  motivoRechazo   String?
+  congeladaEn     DateTime?
+  colores         DisenoVersionColor[]
+  aprobadaComo    Diseno?              @relation("VersionAprobada")
+
+  @@unique([disenoId, numero])
+  @@index([disenoId, estado])
+}
+
+model DisenoTipoProducto {
+  disenoId       String
+  diseno         Diseno       @relation(fields: [disenoId], references: [id], onDelete: Cascade)
+  tipoProductoId String
+  tipoProducto   TipoProducto @relation(fields: [tipoProductoId], references: [id], onDelete: Cascade)
+
+  @@id([disenoId, tipoProductoId])
+}
+
+model ColorPedido {
+  id               String               @id @default(cuid())
+  pedidoId         String
+  pedido           Pedido               @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  nombre           String
+  codigoHex        String?
+  referenciaFisica String?
+  cmykC            Int?
+  cmykM            Int?
+  cmykY            Int?
+  cmykK            Int?
+  versiones        DisenoVersionColor[]
+
+  @@unique([pedidoId, nombre])
+}
+
+model DisenoVersionColor {
+  id                        String         @id @default(cuid())
+  disenoVersionId           String
+  disenoVersion             DisenoVersion  @relation(fields: [disenoVersionId], references: [id], onDelete: Cascade)
+  colorPedidoId             String
+  colorPedido               ColorPedido    @relation(fields: [colorPedidoId], references: [id])
+  nombreCongelado           String
+  codigoHexCongelado        String?
+  referenciaFisicaCongelada String?
+  cmykCCongelado            Int?
+  cmykMCongelado            Int?
+  cmykYCongelado            Int?
+  cmykKCongelado            Int?
+  rol                       RolColorDiseno
+  rolDetalle                String?
+  orden                     Int            @default(0)
+
+  @@unique([disenoVersionId, colorPedidoId, rol, orden])
+  @@index([colorPedidoId])
+}
+
+model ExcepcionPrenda {
+  id                 String               @id @default(cuid())
+  prendaId           String
+  prenda             Prenda               @relation(fields: [prendaId], references: [id], onDelete: Cascade)
+  atributoId         String
+  atributo           Atributo             @relation(fields: [atributoId], references: [id])
+  valorAtributoId    String
+  valor              ValorAtributo        @relation(fields: [atributoId, valorAtributoId], references: [atributoId, id])
+  motivo             String?
+  creadoPorUsuarioId String?
+  creadoPorUsuario   Usuario?             @relation("ExcepcionCreadaPorUsuario", fields: [creadoPorUsuarioId], references: [id])
+  creadoPorEnlaceId  String?
+  creadoPorEnlace    EnlaceClientePedido? @relation("ExcepcionCreadaPorEnlace", fields: [creadoPorEnlaceId], references: [id])
+  creadoEn           DateTime             @default(now())
+
+  @@unique([prendaId, atributoId])
+}
+
+model Personalizacion {
+  id                 String                   @id @default(cuid())
+  prendaId           String
+  prenda             Prenda                   @relation(fields: [prendaId], references: [id], onDelete: Cascade)
+  ubicacionId        String
+  ubicacion          UbicacionPersonalizacion @relation(fields: [ubicacionId], references: [id])
+  contenido          String
+  creadoPorUsuarioId String?
+  creadoPorUsuario   Usuario?                 @relation("PersonalizacionCreadaPorUsuario", fields: [creadoPorUsuarioId], references: [id])
+  creadoPorEnlaceId  String?
+  creadoPorEnlace    EnlaceClientePedido?     @relation("PersonalizacionCreadaPorEnlace", fields: [creadoPorEnlaceId], references: [id])
+  creadoEn           DateTime                 @default(now())
+
+  @@unique([prendaId, ubicacionId])
+}
+
+model Tarifa {
+  id            String         @id @default(cuid())
+  tipo          TipoTarifa
+  concepto      String
+  valor         Decimal        @db.Decimal(10, 2)
+  base          BaseTarifa     @default(PRENDA)
+  vigenteDesde  DateTime       @default(now())
+  vigenteHasta  DateTime?
+  activo        Boolean        @default(true)
+  nota          String?
+  itemsProforma ProformaItem[]
+
+  @@unique([tipo, concepto, vigenteDesde])
+  @@index([tipo, activo])
+}
+
+model Proforma {
+  id                     String         @id @default(cuid())
+  pedidoId               String
+  pedido                 Pedido         @relation(fields: [pedidoId], references: [id], onDelete: Restrict)
+  version                Int
+  estado                 EstadoProforma @default(BORRADOR)
+  versionBloqueDisenoId  String
+  versionBloqueDiseno    VersionBloque  @relation("ProformaVersionDiseno", fields: [versionBloqueDisenoId], references: [id], onDelete: Restrict)
+  versionBloqueListaId   String
+  versionBloqueLista     VersionBloque  @relation("ProformaVersionLista", fields: [versionBloqueListaId], references: [id], onDelete: Restrict)
+  subtotal               Decimal        @db.Decimal(10, 2)
+  porcentajeAdelanto     Decimal        @default(50) @db.Decimal(5, 2)
+  montoAdelantoRequerido Decimal        @db.Decimal(10, 2)
+  pdfGeneradoUrl         String?
+  pdfFirmadoUrl          String?
+  creadoPorId            String
+  creadoPor              Usuario        @relation("ProformaCreadaPor", fields: [creadoPorId], references: [id])
+  creadoEn               DateTime       @default(now())
+  emitidaPorId           String?
+  emitidaPor             Usuario?       @relation("ProformaEmitidaPor", fields: [emitidaPorId], references: [id])
+  emitidaEn              DateTime?
+  confirmadaPorId        String?
+  confirmadaPor          Usuario?       @relation("ProformaConfirmadaPor", fields: [confirmadaPorId], references: [id])
+  confirmadaEn           DateTime?
+  reemplazaAId           String?        @unique
+  reemplazaA             Proforma?      @relation("ReemplazoProforma", fields: [reemplazaAId], references: [id], onDelete: Restrict)
+  reemplazadaPor         Proforma?      @relation("ReemplazoProforma")
+  items                  ProformaItem[]
+  pagosRecibidosBajo     Pago[]
+
+  @@unique([pedidoId, version])
+  @@index([pedidoId, estado])
+}
+
+model ProformaItem {
+  id                   String           @id @default(cuid())
+  proformaId           String
+  proforma             Proforma         @relation(fields: [proformaId], references: [id], onDelete: Cascade)
+  tipo                 TipoItemProforma
+  descripcionCongelada String
+  cantidad             Int
+  precioUnitario       Decimal          @db.Decimal(10, 2)
+  subtotal             Decimal          @db.Decimal(10, 2)
+  tarifaId             String?
+  tarifa               Tarifa?          @relation(fields: [tarifaId], references: [id])
+  valorTarifaCongelado Decimal?         @db.Decimal(10, 2)
+  orden                Int              @default(0)
+
+  @@index([proformaId, orden])
+}
+
+model Pago {
+  id              String    @id @default(cuid())
+  pedidoId        String
+  pedido          Pedido    @relation(fields: [pedidoId], references: [id], onDelete: Restrict)
+  proformaId      String
+  proforma        Proforma  @relation(fields: [proformaId], references: [id], onDelete: Restrict)
+  monto           Decimal   @db.Decimal(10, 2)
+  medio           MedioPago
+  numeroOperacion String?
+  comprobanteUrl  String?
+  fechaPago       DateTime  @default(now())
+  registradoPorId String
+  registradoPor   Usuario   @relation("PagoRegistradoPor", fields: [registradoPorId], references: [id])
+  notas           String?
+  anulaAPagoId    String?   @unique
+  anulaAPago      Pago?     @relation("PagoAnulacion", fields: [anulaAPagoId], references: [id], onDelete: Restrict)
+  anulacion       Pago?     @relation("PagoAnulacion")
+  motivoAnulacion String?
+  creadoEn        DateTime  @default(now())
+
+  @@index([pedidoId, fechaPago])
+  @@index([proformaId])
+}
+
+model DatosEntrega {
+  id             String           @id @default(cuid())
+  pedidoId       String           @unique
+  pedido         Pedido           @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  modalidad      ModalidadEntrega
+  nombreCompleto String?
+  dni            String?
+  celular        String?
+  ciudad         String?
+  agencia        String?
+  direccion      String?
+  referencia     String?
+  correo         String?
+  codigoRecojo   String?
+  actualizadoEn  DateTime         @updatedAt
+}
+
+model EnlaceClientePedido {
+  id                       String               @id @default(cuid())
+  pedidoId                 String
+  pedido                   Pedido               @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  tokenHash                String               @unique
+  creadoEn                 DateTime             @default(now())
+  expiraEn                 DateTime             @default(dbgenerated("(CURRENT_TIMESTAMP + interval '7 days')"))
+  revocadoEn               DateTime?
+  renovadoDesdeId          String?              @unique
+  renovadoDesde            EnlaceClientePedido? @relation("RenovacionEnlace", fields: [renovadoDesdeId], references: [id], onDelete: SetNull)
+  renovadoPor              EnlaceClientePedido? @relation("RenovacionEnlace")
+  creadoPorId              String
+  creadoPor                Usuario              @relation("EnlaceCreadoPor", fields: [creadoPorId], references: [id])
+  ultimoAccesoEn           DateTime?
+  bloquesCerrados          BloquePedido[]       @relation("BloqueCerradoPorEnlace")
+  versionesBloque          VersionBloque[]      @relation("VersionBloqueEnlace")
+  excepcionesCreadas       ExcepcionPrenda[]    @relation("ExcepcionCreadaPorEnlace")
+  personalizacionesCreadas Personalizacion[]    @relation("PersonalizacionCreadaPorEnlace")
+  cambiosRegistrados       RegistroCambio[]     @relation("CambioAutorEnlace")
+
+  @@index([pedidoId, revocadoEn])
+  @@index([expiraEn])
+}
+
+model DocumentoFuentePedido {
+  id             String              @id @default(cuid())
+  pedidoId       String
+  pedido         Pedido              @relation(fields: [pedidoId], references: [id], onDelete: Restrict)
+  tipo           TipoDocumentoFuente
+  nombreOriginal String
+  archivoUrl     String
+  mimeType       String?
+  nota           String?
+  guardadoPorId  String
+  guardadoPor    Usuario             @relation("DocumentoFuenteGuardadoPor", fields: [guardadoPorId], references: [id])
+  guardadoEn     DateTime            @default(now())
+
+  @@index([pedidoId, guardadoEn])
+}
+
+model PreparacionProduccion {
+  id                    String                         @id @default(cuid())
+  pedidoId              String
+  pedido                Pedido                         @relation(fields: [pedidoId], references: [id], onDelete: Restrict)
+  versionBloqueDisenoId String
+  versionBloqueDiseno   VersionBloque                  @relation("PreparacionVersionDiseno", fields: [versionBloqueDisenoId], references: [id], onDelete: Restrict)
+  versionBloqueListaId  String
+  versionBloqueLista    VersionBloque                  @relation("PreparacionVersionLista", fields: [versionBloqueListaId], references: [id], onDelete: Restrict)
+  numero                Int
+  estado                EstadoPreparacionProduccion    @default(BORRADOR)
+  creadoPorId           String
+  creadoPor             Usuario                        @relation("PreparacionCreadaPor", fields: [creadoPorId], references: [id])
+  creadoEn              DateTime                       @default(now())
+  enviadoPorId          String?
+  enviadoPor            Usuario?                       @relation("PreparacionEnviadaPor", fields: [enviadoPorId], references: [id])
+  enviadoEn             DateTime?
+  revisadoPorId         String?
+  revisadoPor           Usuario?                       @relation("PreparacionRevisadaPor", fields: [revisadoPorId], references: [id])
+  revisadoEn            DateTime?
+  comentarioRevision    String?
+  detalles              PreparacionProduccionDetalle[]
+
+  @@unique([pedidoId, numero])
+  @@index([pedidoId, estado])
+  @@index([versionBloqueDisenoId])
+  @@index([versionBloqueListaId])
+}
+
+model PreparacionProduccionDetalle {
+  id                      String                @id @default(cuid())
+  preparacionProduccionId String
+  preparacionProduccion   PreparacionProduccion @relation(fields: [preparacionProduccionId], references: [id], onDelete: Cascade)
+  disenoId                String
+  diseno                  Diseno                @relation(fields: [disenoId], references: [id], onDelete: Restrict)
+  telaValorId             String
+  telaValor               ValorAtributo         @relation("PreparacionDetalleTela", fields: [telaValorId], references: [id])
+  imagenPreviewUrl        String
+  anchoCm                 Int
+  largoCm                 Int
+  nestingPartes           NestingParte[]
+
+  @@unique([preparacionProduccionId, disenoId])
+  @@index([disenoId])
+  @@index([telaValorId])
+}
+
+model ControlProduccion {
+  id              String    @id @default(cuid())
+  pedidoId        String    @unique
+  pedido          Pedido    @relation(fields: [pedidoId], references: [id], onDelete: Restrict)
+  iniciadoPorId   String?
+  iniciadoPor     Usuario?  @relation("ProduccionIniciadaPor", fields: [iniciadoPorId], references: [id])
+  iniciadoEn      DateTime?
+  finalizadoPorId String?
+  finalizadoPor   Usuario?  @relation("ProduccionFinalizadaPor", fields: [finalizadoPorId], references: [id])
+  finalizadoEn    DateTime?
+}
+
+model Notificacion {
+  id             String           @id @default(cuid())
+  pedidoId       String?
+  pedido         Pedido?          @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  destinatarioId String
+  destinatario   Usuario          @relation(fields: [destinatarioId], references: [id], onDelete: Cascade)
+  tipo           TipoNotificacion
+  entidad        String?
+  entidadId      String?
+  mensaje        String
+  creadaEn       DateTime         @default(now())
+  leidaEn        DateTime?
+
+  @@index([destinatarioId, leidaEn])
+  @@index([pedidoId])
+}
+
+model Nesting {
+  id               String         @id @default(cuid())
+  codigo           String         @unique
+  telaId           String
+  tela             ValorAtributo  @relation("NestingTela", fields: [telaId], references: [id])
+  anchoImpresionCm Int            @default(180)
+  largoTotalCm     Int
+  imagenPreviewUrl String?
+  creadoPorId      String
+  creadoPor        Usuario        @relation("NestingCreadoPor", fields: [creadoPorId], references: [id])
+  creadoEn         DateTime       @default(now())
+  partes           NestingParte[]
+}
+
+model NestingParte {
+  id                             String                       @id @default(cuid())
+  nestingId                      String
+  nesting                        Nesting                      @relation(fields: [nestingId], references: [id], onDelete: Cascade)
+  pedidoId                       String
+  pedido                         Pedido                       @relation(fields: [pedidoId], references: [id], onDelete: Restrict)
+  preparacionProduccionDetalleId String
+  preparacionProduccionDetalle   PreparacionProduccionDetalle @relation(fields: [preparacionProduccionDetalleId], references: [id], onDelete: Restrict)
+  numeroParte                    Int
+  anchoCm                        Int
+  largoCm                        Int
+  esRib                          Boolean                      @default(false)
+
+  @@unique([nestingId, numeroParte])
+  @@index([pedidoId])
+  @@index([preparacionProduccionDetalleId])
+}
+
+model RegistroCambio {
+  id             String               @id @default(cuid())
+  pedidoId       String
+  pedido         Pedido               @relation(fields: [pedidoId], references: [id], onDelete: Restrict)
+  entidad        String
+  entidadId      String
+  campo          String?
+  valorAnterior  Json?
+  valorNuevo     Json?
+  motivo         String?
+  origen         OrigenCambio
+  autorUsuarioId String?
+  autorUsuario   Usuario?             @relation("CambioAutorUsuario", fields: [autorUsuarioId], references: [id])
+  autorEnlaceId  String?
+  autorEnlace    EnlaceClientePedido? @relation("CambioAutorEnlace", fields: [autorEnlaceId], references: [id])
+  creadoEn       DateTime             @default(now())
+
+  @@index([pedidoId, creadoEn])
+  @@index([entidad, entidadId])
+}
+
+enum EstadoSolicitudCambio {
+  ABIERTA
+  ATENDIDA
+}
+
+/// Añadido 2026-10-19, mapeado del código real: reemplaza
+/// `BitacoraModificacion` (hoy en SIPES/Backend). Hoy esa tabla es una
+/// bitácora manual y libre — alguien escribe qué cambió y por qué, y marca
+/// con un booleano si ya avisó a Taller — sin relación automática con el
+/// cierre/reapertura de bloques. No es "una alerta más" (eso ya lo cubre
+/// Notificacion.BLOQUE_REABIERTO, que es automática); es una solicitud
+/// humana que alguien debe atender y resolver, tal como lo describía
+/// respaldo.md antes de retirarse. A diferencia de hoy, aquí es append-only
+/// (sin DELETE): hoy `eliminarBitacora` borra filas de verdad, acá se
+/// resuelve marcando `estado = ATENDIDA`, nunca se borra.
+model SolicitudCambio {
+  id       String @id @default(cuid())
+  pedidoId String
+  pedido   Pedido @relation(fields: [pedidoId], references: [id], onDelete: Restrict)
+  prendaId String?
+  prenda   Prenda? @relation(fields: [prendaId], references: [id], onDelete: SetNull)
+
+  descripcion       String
+  solicitanteNombre String // texto libre: quien pidió el cambio no siempre es un Usuario de SIPES
+
+  estado EstadoSolicitudCambio @default(ABIERTA)
+
+  solicitadoPorId String
+  solicitadoPor   Usuario @relation("SolicitudCambioSolicitadaPor", fields: [solicitadoPorId], references: [id])
+  creadoEn        DateTime @default(now())
+
+  atendidoPorId String?
+  atendidoPor   Usuario? @relation("SolicitudCambioAtendidaPor", fields: [atendidoPorId], references: [id])
+  atendidoEn    DateTime?
+
+  @@index([pedidoId, estado])
+  @@index([prendaId])
+}

@@ -1,0 +1,30 @@
+# Dependencias y compilaciones
+node_modules/
+.next/
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variables de entorno y credenciales
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Datos y archivos temporales
+*.log
+*.dump
+*.bak
+*.sql.gz
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.vercel/

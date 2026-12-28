@@ -1,0 +1,9 @@
+schema: spec-driven
+
+context: |
+  Language: es
+  All artifacts must be written in es.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Project: SIPES, backend NestJS 10 + Prisma 5 + PostgreSQL (Supabase) sobre el modelo Z_Nuevo.
+  Fuente de verdad de reglas: docs/ia/DECISIONES.md y Z_Nuevo/catalogo_reglas_v0.3.md.
+  Fuente de verdad del estado: el código de Backend/, sus migraciones y sus pruebas.

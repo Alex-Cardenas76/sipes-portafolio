@@ -1,0 +1,113 @@
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.ayuda {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.error {
+  padding: 10px 14px;
+  border: 1px solid #fecdd3;
+  border-radius: 10px;
+  background: #fff1f2;
+  color: #9f1239;
+  font-size: 0.85rem;
+}
+
+.formulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.archivo {
+  flex: 1;
+  min-width: 220px;
+  font-size: 0.85rem;
+}
+
+.boton {
+  padding: 7px 14px;
+  border: 1px solid #0284c7;
+  border-radius: 8px;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.datos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  color: #0f172a;
+}
+
+.meta {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.vacio {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+/* ---------- Zona de carga más clara ---------- */
+.formulario { display: grid; gap: 10px; padding: 14px; background: #f8fafc; border: 1.5px dashed #bcd2e4; border-radius: 12px; }
+.archivo { width: 100%; min-width: 0; color: #475569; }
+.archivo::file-selector-button { margin-right: 10px; padding: 7px 12px; color: #0f2345; font: inherit; font-weight: 600; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; }
+.archivo::file-selector-button:hover { background: #f1f5f9; }
+.formulario .boton { justify-self: stretch; min-height: 38px; }
+.vacio { padding: 14px; text-align: center; background: #f8fafc; border-radius: 10px; }
+.seccion { padding: 16px; }

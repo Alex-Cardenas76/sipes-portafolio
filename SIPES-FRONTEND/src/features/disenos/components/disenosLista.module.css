@@ -1,0 +1,104 @@
+.contenedor { container: disenos / inline-size; display: grid; gap: 16px; align-items: start; }
+
+.principal, .lateral { display: grid; gap: 14px; min-width: 0; }
+
+/* ---------- Barra superior de la lista ---------- */
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.barra h1 { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--navy); font-size: 1.25rem; font-weight: 700; }
+.contador { padding: 1px 9px; color: #475569; font-size: 0.74rem; font-weight: 700; background: #e8eef4; border-radius: 999px; }
+.botonPrimario, .botonSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.botonPrimario { color: #fff; background: var(--green-dark, #0369a1); }
+.botonPrimario:hover:not(:disabled) { background: var(--sky-dark, #0284c7); }
+.botonSecundario { color: #334155; background: #fff; border-color: #cbd5e1; }
+.botonSecundario:hover:not(:disabled) { background: #f1f5f9; border-color: #94a3b8; }
+.botonPrimario:disabled, .botonSecundario:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.aviso { margin: 0; padding: 10px 14px; color: #92400e; font-size: 0.84rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; }
+.error { margin: 0; padding: 10px 14px; color: #b42318; font-size: 0.84rem; background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; }
+.vacio { padding: 36px 16px; color: #64748b; text-align: center; background: #fff; border: 1px dashed #cbd5e1; border-radius: 14px; }
+
+/* ---------- Tarjetas de diseño ---------- */
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.tarjeta {
+  display: flex;
+  gap: 14px;
+  min-width: 0;
+  padding: 12px;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.tarjeta:hover { border-color: #7abbdc; box-shadow: 0 6px 18px rgba(12, 35, 51, 0.1); transform: translateY(-1px); }
+.tarjetaAprobada { border-color: #a7f3d0; }
+.miniatura { display: grid; flex: none; place-items: center; width: 92px; height: 116px; overflow: hidden; color: #94a3b8; background: #f1f5f9; border-radius: 10px; }
+.miniatura img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tarjetaTexto { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.tarjetaTexto h3 { margin: 0; overflow-wrap: anywhere; color: var(--navy); font-size: 1rem; line-height: 1.25; }
+.meta { margin: 0; color: #64748b; font-size: 0.8rem; }
+.insignias { display: flex; flex-wrap: wrap; gap: 6px; }
+.insignia { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; color: #475569; font-size: 0.72rem; font-weight: 700; background: #f1f5f9; border-radius: 999px; }
+.insigniaOk { color: #047857; background: #ecfdf5; }
+.insigniaAviso { color: #92600a; background: #fffbeb; }
+.productos { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.productos li { padding: 1px 8px; color: #334155; font-size: 0.72rem; background: #eef4f9; border-radius: 6px; }
+
+/* ---------- Paneles laterales ---------- */
+.caja { display: grid; gap: 12px; padding: 16px; background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-sm); }
+.cajaTitulo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; color: var(--navy); font-size: 0.95rem; font-weight: 700; }
+.cajaAyuda { margin: -6px 0 0; color: #64748b; font-size: 0.8rem; }
+.estado { display: flex; align-items: center; gap: 8px; margin: 0; padding: 9px 12px; font-size: 0.84rem; font-weight: 700; border-radius: 10px; }
+.estadoOk { color: #047857; background: #ecfdf5; }
+.estadoPendiente { color: #92600a; background: #fffbeb; }
+.pendientes { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pendientes li { padding: 8px 10px; color: #475569; font-size: 0.82rem; line-height: 1.4; background: #f8fafc; border-left: 3px solid #f59e0b; border-radius: 4px 8px 8px 4px; }
+.pendientes a { color: #0369a1; text-decoration: underline; text-underline-offset: 2px; }
+.acciones { display: grid; gap: 8px; }
+
+/* ---------- Paleta ---------- */
+.colores { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.gestionPaleta { border-top: 1px solid var(--border); padding-top: 10px; }
+.gestionPaleta summary { color: var(--green-dark); font-size: .82rem; font-weight: 600; cursor: pointer; }
+.gestionPaleta[open] summary { margin-bottom: 10px; }
+.color { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 6px 4px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
+.muestra { flex: none; width: 22px; height: 22px; border: 1px solid #cbd5e1; border-radius: 50%; }
+.colorNombre { flex: 1; min-width: 0; overflow: hidden; color: var(--navy); font-size: 0.84rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.colorHex { color: #64748b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; }
+.colorEditar { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; color: #475569; background: transparent; border: 0; border-radius: 8px; cursor: pointer; }
+.colorEditar:hover { background: #e8eef4; }
+.colorEliminar { color: #b91c1c; }
+.colorEliminar:hover { background: #fee2e2; }
+.vacioPaleta { margin: 0; padding: 14px; color: #64748b; font-size: 0.84rem; text-align: center; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; }
+
+/* ---------- Responsive por ancho disponible ---------- */
+@container disenos (min-width: 940px) {
+  .contenedor { grid-template-columns: minmax(0, 1fr) 330px; }
+  .lateral { position: sticky; top: 84px; }
+}
+@container disenos (max-width: 939px) {
+  .lateral { order: -1; }
+}
+@container disenos (max-width: 420px) {
+  .rejilla { grid-template-columns: 1fr; }
+  .miniatura { width: 76px; height: 98px; }
+}
+
+.barra > div { min-width: 0; }
+.subtitulo { margin: 2px 0 0; color: #64748b; font-size: 0.82rem; }

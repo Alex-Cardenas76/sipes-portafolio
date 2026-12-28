@@ -1,0 +1,26 @@
+services:
+  frontend:
+    build:
+      context: .
+    container_name: sipes-frontend
+    restart: unless-stopped
+    env_file: ./.env
+    networks:
+      - botnet
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=botnet"
+      - "traefik.http.services.sipes-web.loadbalancer.server.port=3000"
+      - "traefik.http.routers.sipes-web.rule=Host(`sipes.sublitex.pe`)"
+      - "traefik.http.routers.sipes-web.entrypoints=websecure"
+      - "traefik.http.routers.sipes-web.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.sipes-web.service=sipes-web"
+      - "traefik.http.routers.sipes-web-export.rule=Host(`sipes.sublitex.pe`) && PathRegexp(`/api/pedidos/[^/]+/export-diseno`)"
+      - "traefik.http.routers.sipes-web-export.entrypoints=websecure"
+      - "traefik.http.routers.sipes-web-export.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.sipes-web-export.priority=200"
+      - "traefik.http.routers.sipes-web-export.service=sipes-web"
+
+networks:
+  botnet:
+    external: true

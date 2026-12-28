@@ -1,0 +1,24 @@
+.panel { display: grid; gap: 1rem; padding: 1rem; border: 1px solid #dce5ef; border-radius: .8rem; background: #fff; }
+.cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.titulo { margin: 0; font-size: 1.05rem; color: #0f172a; }
+.ayuda { margin: 0; color: #64748b; font-size: .82rem; line-height: 1.4; }
+.lista { display: grid; gap: .75rem; }
+.tarjeta { display: grid; gap: .65rem; padding: .85rem; border: 1px solid #e2e8f0; border-radius: .7rem; background: #f8fafc; }
+.tarjetaCabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.nombre { font-weight: 700; color: #0f172a; }
+.estado { display: inline-flex; padding: .2rem .6rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+.estadoEspera { background: #fef3c7; color: #92400e; }
+.estadoLista { background: #dbeafe; color: #1e40af; }
+.estadoParte { background: #dcfce7; color: #166534; }
+.campo { display: grid; gap: .25rem; }
+.campo label { color: #334155; font-size: .78rem; font-weight: 700; }
+.entrada { width: 100%; padding: .55rem .65rem; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; color: #0f172a; font: inherit; }
+.entrada:disabled { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
+.nota { color: #64748b; font-size: .75rem; }
+.contenido { margin: 0; color: #334155; font-size: .88rem; white-space: pre-wrap; }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.boton { padding: .55rem .95rem; border: 0; border-radius: .55rem; background: #1d4ed8; color: #fff; font-weight: 700; cursor: pointer; }
+.botonSecundario { padding: .55rem .95rem; border: 1px solid #93c5fd; border-radius: .55rem; background: #fff; color: #1d4ed8; font-weight: 700; cursor: pointer; }
+.boton:disabled, .botonSecundario:disabled { opacity: .55; cursor: not-allowed; }
+.error { padding: .65rem .85rem; border: 1px solid #fecaca; border-radius: .6rem; background: #fef2f2; color: #991b1b; font-size: .85rem; }
+.exito { padding: .65rem .85rem; border: 1px solid #86efac; border-radius: .6rem; background: #f0fdf4; color: #166534; font-size: .85rem; }

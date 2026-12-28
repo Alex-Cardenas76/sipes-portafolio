@@ -1,0 +1,117 @@
+name: SIPES Backend CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Backend
+
+    env:
+      DATABASE_URL: "postgresql://sipes_dev:sipes_password@localhost:5432/sipes_test_db?schema=public"
+      PSQL_URL: "postgresql://sipes_dev:sipes_password@localhost:5432/sipes_test_db"
+      PGADMIN_URL: "postgresql://sipes_dev:sipes_password@localhost:5432/postgres"
+      PGCLIENTENCODING: UTF8
+      JWT_SECRET: "ci_jwt_secret_test_key_12345"
+      NODE_ENV: test
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: sipes_dev
+          POSTGRES_PASSWORD: sipes_password
+          POSTGRES_DB: sipes_test_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+          cache-dependency-path: Backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma Client
+        run: npx prisma generate
+
+      - name: Lint
+        if: ${{ hashFiles('Backend/eslint.config.*', 'Backend/.eslintrc*') != '' }}
+        run: npx eslint "src/**/*.ts"
+
+      - name: Build
+        run: npm run build
+
+      - name: Unit tests
+        run: npm test -- --runInBand
+
+      - name: Preparar roles de Supabase, pgcrypto y zona horaria UTC
+        run: psql "$PSQL_URL" -v ON_ERROR_STOP=1 -q -f test/integracion-bk1/preparar-roles.sql
+
+      - name: Aplicar migraciones Prisma
+        run: npx prisma migrate deploy
+
+      - name: Verificar triggers, funciones y rol de la aplicacion
+        run: |
+          for trigger in trg_crear_bloques_pedido trg_validar_transicion_pedido; do
+            test "$(psql "$PSQL_URL" -tA -c "SELECT count(*) FROM pg_trigger WHERE NOT tgisinternal AND tgname = '$trigger'")" -ge 1
+          done
+          for funcion in sipes_cerrar_bloque sipes_reabrir_bloque sipes_cancelar_pedido sipes_avanzar_estado_pedido sipes_intentar_cierre_comercial; do
+            test "$(psql "$PSQL_URL" -tA -c "SELECT count(*) FROM pg_proc WHERE proname = '$funcion'")" -eq 1
+          done
+          test "$(psql "$PSQL_URL" -tA -c "SELECT count(*) FROM pg_roles WHERE rolname = 'sipes_app' AND NOT rolsuper AND NOT rolbypassrls")" -eq 1
+          test "$(psql "$PSQL_URL" -tA -c "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind = 'r' AND NOT c.relrowsecurity AND c.relname <> '_prisma_migrations'")" -eq 0
+
+      - name: Pruebas de integracion con PostgreSQL y el rol sipes_app
+        env:
+          PGPLANTILLA: sipes_test_db
+          PGUSUARIO_DUENO: sipes_dev
+          PGCLAVE_DUENO: sipes_password
+        run: bash test/integracion-bk1/ejecutar-integracion.sh
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Auditoria de dependencias
+        working-directory: Backend
+        run: npm audit --audit-level=high --omit=dev
+        continue-on-error: true
+
+      - name: Escaneo de secretos
+        env:
+          GITLEAKS_VERSION: 8.21.2
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz gitleaks
+          ./gitleaks detect --source . --redact --verbose
+        continue-on-error: true

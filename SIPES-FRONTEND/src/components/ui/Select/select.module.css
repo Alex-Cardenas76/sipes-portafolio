@@ -1,0 +1,251 @@
+:where(.boton, .nativo) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 0.88rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+:where(.boton) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.boton:focus-visible,
+.boton[aria-expanded="true"],
+.nativo:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.boton:disabled,
+.nativo:disabled {
+  background: #f8fafc;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.valor,
+.marcador {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marcador {
+  color: #94a3b8;
+}
+
+.nativo {
+  text-overflow: ellipsis;
+}
+
+.flecha,
+.flechaAbierta {
+  flex-shrink: 0;
+  color: #64748b;
+  transition: transform 0.15s ease;
+}
+
+.flechaAbierta {
+  transform: rotate(180deg);
+}
+
+/* Menu: se dibuja fuera del modal (portal) para que no lo recorte el scroll del formulario. */
+.menu {
+  position: fixed;
+  z-index: 100000;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.22), 0 4px 10px -4px rgba(15, 23, 42, 0.12);
+  padding: 4px;
+  animation: menuEntra 0.12s ease-out;
+}
+
+@keyframes menuEntra {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 2px 4px;
+  padding: 0 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #64748b;
+}
+
+.buscador:focus-within {
+  border-color: #0284c7;
+}
+
+.buscador input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.84rem;
+  color: var(--navy);
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  color: #334155;
+  cursor: pointer;
+}
+
+.opcion > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.opcion > svg {
+  flex-shrink: 0;
+}
+
+.opcionActiva {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.opcionElegida {
+  color: #0369a1;
+  font-weight: 600;
+}
+
+.vacio {
+  padding: 10px;
+  font-size: 0.82rem;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.grupo {
+  padding: 8px 10px 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.opcionInactiva {
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* Campo invisible que hace valer el atributo required y queda junto al boton para que el aviso salga ahi. */
+.requerido {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Si la clase recibida trae una flecha de fondo (heredada de los selects nativos), no se duplica con el icono. */
+.boton {
+  background-image: none !important;
+}
+
+/* Campo de texto con sugerencias: mismo aspecto que el desplegable cerrado. */
+:where(.campoTexto) {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 0.88rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.campoTexto:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.envoltorioCampo {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.campoConFlecha {
+  padding-right: 34px;
+}
+
+.flechaCampo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.flechaCampo:disabled {
+  cursor: not-allowed;
+}
+
+/* La regla global `button, input, select { font: inherit }` pesa mas que los estilos de especificidad cero de arriba,
+   asi que el tamano de letra se fija aqui para que coincida con el resto de los campos. */
+.boton,
+.nativo,
+.campoTexto {
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.3;
+}

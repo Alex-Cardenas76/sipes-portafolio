@@ -1,0 +1,132 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.badgeLg {
+  padding: 3px 10px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  gap: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.statusDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.badgeLg .statusDot {
+  width: 8px;
+  height: 8px;
+}
+
+.estado_BORRADOR {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+.estado_BORRADOR .statusDot {
+  background: #94a3b8;
+}
+
+.estado_EN_CONFIGURACION {
+  background: #f0f9ff;
+  color: #0369a1;
+  border-color: #bae6fd;
+}
+.estado_EN_CONFIGURACION .statusDot {
+  background: #0284c7;
+  box-shadow: 0 0 0 2px #e0f2fe;
+}
+
+.estado_EN_RECOLECCION {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #fde68a;
+}
+.estado_EN_RECOLECCION .statusDot {
+  background: #d97706;
+  box-shadow: 0 0 0 2px #fef3c7;
+}
+
+.estado_EN_REVISION {
+  background: #faf5ff;
+  color: #6b21a8;
+  border-color: #e9d5ff;
+}
+.estado_EN_REVISION .statusDot {
+  background: #9333ea;
+  box-shadow: 0 0 0 2px #f3e8ff;
+}
+
+.estado_EN_DISENO {
+  background: #fdf2f8;
+  color: #9d174d;
+  border-color: #fbcfe8;
+}
+.estado_EN_DISENO .statusDot {
+  background: #db2777;
+  box-shadow: 0 0 0 2px #fce7f3;
+}
+
+.estado_COLA_PRODUCCION {
+  background: #f0fdfa;
+  color: #115e59;
+  border-color: #99f6e4;
+}
+.estado_COLA_PRODUCCION .statusDot {
+  background: #0d9488;
+  box-shadow: 0 0 0 2px #ccfbf1;
+}
+
+.estado_LISTO_PARA_ENTREGA {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+.estado_LISTO_PARA_ENTREGA .statusDot {
+  background: #10b981;
+  box-shadow: 0 0 0 2px #d1fae5;
+}
+
+.estado_EN_PRODUCCION {
+  background: #eef2ff;
+  color: #3730a3;
+  border-color: #c7d2fe;
+}
+.estado_EN_PRODUCCION .statusDot {
+  background: #4f46e5;
+  box-shadow: 0 0 0 2px #e0e7ff;
+}
+
+.estado_ENTREGADO {
+  background: #f0fdf4;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+.estado_ENTREGADO .statusDot {
+  background: #22c55e;
+}
+
+.estado_CANCELADO {
+  background: #fff1f2;
+  color: #9f1239;
+  border-color: #fecdd3;
+}
+.estado_CANCELADO .statusDot {
+  background: #e11d48;
+}
